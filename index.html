@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stonk Journal Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <header class="topbar"><h1>Stonk Journal Pro - Phase 2</h1><p>Auth + API + Broker connectors</p></header>
+  <main class="layout">
+    <section class="card">
+      <h2>Account</h2>
+      <div class="grid">
+        <input id="email" placeholder="Email" />
+        <input id="password" type="password" placeholder="Password" />
+      </div>
+      <button id="registerBtn">Register</button>
+      <button id="loginBtn">Login</button>
+      <p id="authState" class="muted">Not logged in</p>
+    </section>
+
+    <section class="card">
+      <h2>Broker Connection</h2>
+      <div class="grid">
+        <select id="broker"><option>MetaTrader</option><option>Match-Trader</option><option>Funding Pips</option></select>
+        <input id="accountLabel" placeholder="Account label" />
+        <input id="apiKey" placeholder="API Key" />
+        <input id="apiSecret" placeholder="API Secret" />
+        <input id="serverUrl" placeholder="Server URL" />
+      </div>
+      <button id="connectBrokerBtn">Save Broker Connection</button>
+    </section>
+
+    <section class="card"><h2>Add Trade</h2><form id="tradeForm"><div class="grid">
+      <input name="symbol" placeholder="Symbol" required /><select name="side"><option value="buy">Buy</option><option value="sell">Sell</option></select>
+      <input name="entry" type="number" step="0.00001" placeholder="Entry" required /><input name="exit" type="number" step="0.00001" placeholder="Exit" required />
+      <input name="lots" type="number" step="0.01" placeholder="Lots" required /><input name="pnl" type="number" step="0.01" placeholder="PnL" required />
+      <input name="strategy" placeholder="Strategy" /><input name="date" type="date" required />
+    </div><textarea name="notes" placeholder="Notes"></textarea><button type="submit">Save Trade</button></form></section>
+
+    <section class="card"><h2>Import CSV</h2><input type="file" id="csvFile" accept=".csv,text/csv" /><button id="importBtn">Import CSV</button></section>
+    <section class="card stats" id="stats"></section>
+    <section class="card"><h2>Trades</h2><table><thead><tr><th>Date</th><th>Symbol</th><th>Side</th><th>Entry</th><th>Exit</th><th>Lots</th><th>PnL</th><th>Strategy</th></tr></thead><tbody id="tradeRows"></tbody></table></section>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

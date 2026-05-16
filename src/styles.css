@@ -1,0 +1,56 @@
+:root {
+  --bg: #f3efe7;
+  --ink: #162521;
+  --card: #fffdf8;
+  --accent: #0f766e;
+  --accent-2: #ca8a04;
+  --muted: #647067;
+  --profit: #166534;
+  --loss: #b91c1c;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at 20% 10%, #ffedd5 0%, transparent 35%), var(--bg);
+  min-height: 100vh;
+}
+.bg-shape { position: fixed; border-radius: 999px; filter: blur(40px); opacity: 0.5; z-index: -1; }
+.bg-shape.one { width: 280px; height: 280px; right: 2rem; top: 5rem; background: #99f6e4; }
+.bg-shape.two { width: 260px; height: 260px; left: -4rem; bottom: 2rem; background: #fde68a; }
+.topbar { padding: 2rem 1rem 1rem; max-width: 1100px; margin: 0 auto; }
+.topbar h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.8rem); }
+.topbar p { margin-top: 0.4rem; color: var(--muted); }
+.layout { max-width: 1100px; margin: 0 auto; display: grid; gap: 1rem; padding: 1rem; }
+.card {
+  background: var(--card);
+  border: 1px solid #e5ded0;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 10px 30px rgba(16, 24, 40, 0.06);
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.6rem; }
+input, select, textarea, button {
+  width: 100%; padding: 0.7rem; border-radius: 10px; border: 1px solid #d7d0c3;
+  font-family: inherit;
+}
+textarea { margin-top: 0.6rem; min-height: 84px; }
+button {
+  margin-top: 0.8rem; background: var(--accent); color: white; border: none; font-weight: 600; cursor: pointer;
+}
+button:hover { background: #0b5e58; }
+.muted { color: var(--muted); }
+.pill-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.7rem; }
+.pill { font-family: "IBM Plex Mono", monospace; font-size: 0.8rem; background: #ecfeff; color: #155e75; padding: 0.2rem 0.6rem; border-radius: 999px; }
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.7rem; }
+.stat { padding: 0.8rem; border-radius: 12px; background: #f8f4ea; }
+.stat h3 { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.stat p { margin: 0.35rem 0 0; font-size: 1.2rem; font-weight: 700; }
+.profit { color: var(--profit); }
+.loss { color: var(--loss); }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { text-align: left; border-bottom: 1px solid #eee6d8; padding: 0.5rem; }
+@media (max-width: 700px) {
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+}
